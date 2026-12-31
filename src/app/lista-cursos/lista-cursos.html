@@ -1,0 +1,21 @@
+<section class="contenedor">
+  <header class="encabezado">
+    <h1>Catálogo de Cursos</h1>
+    <p>Total de cursos: <strong>{{ cursos.length }}</strong></p>
+  </header>
+
+  <app-formulario-curso (cursoCreado)="agregarCurso($event)" />
+
+  <div class="cuadricula">
+    @for (curso of cursos; track curso.id) {
+      <app-tarjeta-curso
+        [curso]="curso"
+        (eliminar)="eliminarCurso($event)"
+      />
+    } @empty {
+      <div class="lista-vacia">
+        <p>No hay cursos disponibles en este momento. ¡Agrega uno con el formulario de arriba!</p>
+      </div>
+    }
+  </div>
+</section>

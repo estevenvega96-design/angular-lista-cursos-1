@@ -1,0 +1,64 @@
+<form class="formulario" (ngSubmit)="guardarCurso()">
+  <h2>Agregar nuevo curso</h2>
+
+  <div class="campos">
+    <div class="campo">
+      <label for="nombre">Nombre del curso</label>
+      <input
+        id="nombre"
+        name="nombre"
+        type="text"
+        [(ngModel)]="nombre"
+        placeholder="Ej. Estructuras de Datos"
+        required
+      />
+    </div>
+
+    <div class="campo">
+      <label for="docente">Docente</label>
+      <input
+        id="docente"
+        name="docente"
+        type="text"
+        [(ngModel)]="docente"
+        placeholder="Ej. Ing. Elena Vargas"
+        required
+      />
+    </div>
+
+    <div class="campo">
+      <label for="cupos">Cupos</label>
+      <input
+        id="cupos"
+        name="cupos"
+        type="number"
+        min="1"
+        [(ngModel)]="cupos"
+        placeholder="Ej. 10"
+        required
+      />
+    </div>
+
+    <div class="campo">
+      <label for="icono">Ícono</label>
+      <input
+        id="icono"
+        name="icono"
+        type="text"
+        [(ngModel)]="icono"
+        placeholder="📘"
+      />
+    </div>
+  </div>
+
+  @if (mensajeError) {
+    <p class="error">{{ mensajeError }}</p>
+  }
+
+  <button
+    type="submit"
+    class="btn-guardar"
+    [disabled]="!nombre.trim() || !docente.trim() || cupos === null || cupos < 1">
+    Guardar curso
+  </button>
+</form>
